@@ -1,0 +1,171 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --font-display: var(--font-display);
+  --font-script: var(--font-script);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.08 0.01 320);
+  --foreground: oklch(0.98 0.01 320);
+  --card: oklch(0.12 0.02 320 / 60%);
+  --card-foreground: oklch(0.98 0.01 320);
+  --popover: oklch(0.12 0.02 320);
+  --popover-foreground: oklch(0.98 0.01 320);
+  --primary: oklch(0.75 0.18 350);
+  --primary-foreground: oklch(0.1 0.02 320);
+  --secondary: oklch(0.18 0.03 320);
+  --secondary-foreground: oklch(0.98 0.01 320);
+  --muted: oklch(0.16 0.02 320);
+  --muted-foreground: oklch(0.72 0.04 320);
+  --accent: oklch(0.85 0.14 80);
+  --accent-foreground: oklch(0.1 0.02 320);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.75 0.18 350);
+
+  --gold: oklch(0.85 0.14 85);
+  --gold-soft: oklch(0.92 0.08 90);
+  --pink: oklch(0.75 0.2 350);
+  --pink-soft: oklch(0.88 0.1 350);
+
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-script: "Dancing Script", "Great Vibes", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --gradient-romantic: linear-gradient(135deg, oklch(0.75 0.2 350) 0%, oklch(0.85 0.14 85) 100%);
+  --gradient-night: radial-gradient(ellipse at top, oklch(0.18 0.05 340) 0%, oklch(0.05 0.01 320) 70%);
+  --shadow-glow-pink: 0 0 40px oklch(0.75 0.2 350 / 50%), 0 0 80px oklch(0.75 0.2 350 / 25%);
+  --shadow-glow-gold: 0 0 40px oklch(0.85 0.14 85 / 50%), 0 0 80px oklch(0.85 0.14 85 / 20%);
+  --shadow-luxe: 0 25px 50px -12px oklch(0 0 0 / 60%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--gradient-night);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .font-script { font-family: var(--font-script); }
+  .font-display { font-family: var(--font-display); }
+
+  .glass {
+    background: oklch(1 0 0 / 5%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid oklch(1 0 0 / 10%);
+  }
+  .glass-pink {
+    background: linear-gradient(135deg, oklch(0.75 0.2 350 / 12%), oklch(0.85 0.14 85 / 6%));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid oklch(1 0 0 / 12%);
+  }
+
+  .text-gradient-romantic {
+    background: var(--gradient-romantic);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-pink { box-shadow: var(--shadow-glow-pink); }
+  .glow-gold { box-shadow: var(--shadow-glow-gold); }
+
+  .btn-luxe {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    background: var(--gradient-romantic);
+    color: oklch(0.1 0.02 320);
+    box-shadow: var(--shadow-glow-pink);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-luxe:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 60px oklch(0.75 0.2 350 / 70%); }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(20px,-20px); }
+  }
+  @keyframes pulse-glow {
+    0%,100% { box-shadow: 0 0 30px oklch(0.75 0.2 350 / 50%), 0 0 60px oklch(0.75 0.2 350 / 30%); }
+    50% { box-shadow: 0 0 60px oklch(0.75 0.2 350 / 80%), 0 0 120px oklch(0.75 0.2 350 / 50%); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes twinkle { 0%,100% { opacity: 0.3; transform: scale(0.8);} 50% { opacity: 1; transform: scale(1.2);} }
+
+  .animate-float-up { animation: float-up linear infinite; }
+  .animate-drift { animation: drift 6s ease-in-out infinite; }
+  .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+  .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+  .cursor-blink { animation: blink 1s infinite; }
+
+  .shimmer-gold {
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 50%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+}

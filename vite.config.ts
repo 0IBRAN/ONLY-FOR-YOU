@@ -14,9 +14,16 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 //   },
 // });
 
+// export default defineConfig({
+//   tanstackStart: {
+//     server: { entry: "server" },
+//     spa: { enabled: true },
+//   },
+// });
+
 export default defineConfig({
   tanstackStart: {
+    target: "vercel",
     server: { entry: "server" },
-    spa: { enabled: true },
   },
 });
